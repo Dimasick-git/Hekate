@@ -7,12 +7,12 @@
 
 ---
 
-## 🇬🇧 English (quick overview)
+## English (quick overview)
 
 **hekate** is the bootloader module of the *Ряженка* ecosystem — a custom
 graphical Nintendo Switch bootloader, firmware patcher and toolbox. It is a
-downstream fork of CTCaer's **hekate — Nyx** and keeps full compatibility with
-hekate configuration files, payloads and modules.
+downstream fork of CTCaer's **hekate — Nyx**. It uses hekate configuration
+files and supports payloads and modules.
 
 ### Features
 
@@ -24,7 +24,7 @@ hekate configuration files, payloads and modules.
 - **SD card partition manager** — prepares the SD for HOS, Android and Linux.
 - **emuMMC creation & manager** — create, migrate and repair emuMMC.
 - **USB Mass Storage (UMS)** — turns the Switch into an SD/eMMC card reader.
-- **USB gamepad**, hardware info, benchmarks, AutoRCM and many more tools.
+- **USB gamepad**, hardware info, SD/eMMC benchmarks and AutoRCM.
 - **Automatic key dumping and refresh** (`autokeys`) — bundled Lockpick 2.0.1 dumps keys without button prompts and returns to hekate. Existing keys refresh once per bundled revision; a completion marker prevents repeated dumps. Set `autokeys=0` to disable. Failed or interrupted attempts do not repeat automatically; remove `bootloader/sys/autokeys.attempt` to retry.
 - **Exosphère from the SD card** (`autosecmon`) — like fusee, `pkg3` boots use `sd:/atmosphere/exosphere.bin` when it exists (not for `stock=1`). Enabled by default; set `autosecmon=0` to disable.
 
@@ -69,12 +69,12 @@ layout under `dist/` and uploads it as a downloadable build artifact named
 
 ---
 
-## 🇷🇺 Русский (полная документация)
+## Русский (полная документация)
 
 **hekate** — графический загрузчик, патчер прошивок и набор инструментов для
 Nintendo Switch; это модуль экосистемы **Ряженка**. Форк проекта **hekate — Nyx**
-(автор — CTCaer). Конфигурационные файлы, payload'ы и модули полностью совместимы
-с оригинальным hekate.
+(автор — CTCaer). Использует формат конфигурации hekate и поддерживает запуск
+payload'ов и модулей.
 
 ### Содержание
 
@@ -111,8 +111,8 @@ Nintendo Switch; это модуль экосистемы **Ряженка**. Ф
 - **USB-геймпад** — Switch с Joy-Con работает как USB HID-геймпад.
 - **Информация об оборудовании** (SoC, фьюзы, ОЗУ, дисплей, тач, eMMC, SD,
   батарея, БП, зарядка).
-- **Множество других инструментов**: исправление Archive Bit, калибровка тача,
-  бенчмарк SD/eMMC, включение AutoRCM и многое другое.
+- **Инструменты**: исправление Archive Bit, калибровка тача, бенчмарк SD/eMMC
+  и включение AutoRCM.
 
 ### Сборка
 
@@ -249,12 +249,12 @@ make -j"$(nproc)"
 | ---------------------- | ---------------------------------------------------------- |
 | l4t=1                  | Нативный запуск L4T Linux/Android.                         |
 | boot_prefixes={путь к папке} | Каталог bootstack для L4T.                          |
-| ram_oc=0               | Разгон ОЗУ для L4T. Подробнее — в README_CONFIG.txt.       |
+| ram_oc=0               | Разгон ОЗУ для L4T; дополнительные параметры см. в документации используемого дистрибутива. |
 | ram_oc_vdd2=1100       | Напряжение VDD2 ОЗУ для L4T. VDD2 (T210B01) или VDD2/VDDQ (T210). 1050–1175. |
 | ram_oc_vddq=600        | Напряжение VDDQ ОЗУ для L4T. VDDQ (T210B01). 550–650.      |
 | uart_port=0            | Включает логирование на serial-порт для uboot/ядра L4T.    |
 | sld_type=0x31444C53    | Тип поддержки бесшовного дисплея. 0x0: выключено, 0x31444C53: бесшовный дисплей L4T. |
-| Доп. ключи             | Каждый дистрибутив поддерживает дополнительные ключи. См. README_CONFIG.txt. |
+| Доп. ключи             | Параметры зависят от дистрибутива; см. его документацию. |
 | ---------------------- | ---------------------------------------------------------- |
 | bootwait=3             | Переопределяет глобальный `bootwait` из `[config]`.        |
 | id=IDNAME              | Идентификатор записи для принудительной загрузки по id. Макс. 7 символов. |
